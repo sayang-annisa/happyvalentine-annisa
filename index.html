@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Valentine's Day, Annisa!</title>
+    <style>
+        /* 1. IMPORT FONT & DASAR */
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Dancing Script', cursive;
+            background: linear-gradient(135deg, #ff9a9e, #fecfef, #ffecd2);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* 2. OVERLAY PEMBUKA */
+        #overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, #ff9a9e, #d63384);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            transition: 0.8s;
+        }
+
+        .judul-overlay {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(3rem, 8vw, 6rem); 
+            line-height: 1.1;
+            text-shadow: 4px 4px 15px rgba(0,0,0,0.3);
+            margin-bottom: 5px;
+        }
+
+        .sub-judul {
+            font-family: 'Poppins', sans-serif;
+            font-size: clamp(0.9rem, 2vw, 1.2rem);
+            margin-top: 10px;
+            margin-bottom: 30px;
+            letter-spacing: 1px;
+            opacity: 0.9;
+        }
+
+        .btn-buka {
+            padding: 12px 35px;
+            font-size: 1.1rem;
+            background: white;
+            color: #d63384;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* 3. HEADER & NAVIGASI */
+        header h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3rem;
+            color: #d63384;
+            text-align: center;
+            margin: 20px 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .tab-navigation {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            z-index: 10;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .tab-btn {
+            padding: 8px 18px;
+            border: 2px solid #d63384;
+            border-radius: 25px;
+            background: white;
+            color: #d63384;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .tab-btn.active {
+            background: #d63384;
+            color: white;
+        }
+
+        /* 4. KONTEN TAB */
+        .tab-content { display: none; width: 100%; max-width: 600px; animation: fadeIn 0.5s; z-index: 5; }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .messages p {
+            background: rgba(255, 255, 255, 0.85);
+            padding: 15px 20px;
+            border-radius: 15px;
+            margin-bottom: 12px;
+            text-align: center;
+            font-size: 1.1rem;
+            border-left: 5px solid #d63384;
+            line-height: 1.6;
+        }
+
+        /* PERBAIKAN GALERI */
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .photo-gallery img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 4px solid white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            display: block; /* Memastikan tidak ada sisa inline space */
+        }
+
+        /* 5. GAME & KADO */
+        #game-canvas {
+            width: 100%; max-width: 320px; height: 380px;
+            background: white; margin: 20px auto; position: relative;
+            overflow: hidden; border: 3px solid #d63384; border-radius: 15px;
+            touch-action: none;
+        }
+        #basket { position: absolute; bottom: 10px; left: 50%; font-size: 2.2rem; transform: translateX(-50%); z-index: 10; }
+        .falling-item { position: absolute; font-size: 1.5rem; top: -30px; z-index: 5; }
+
+        .gift-card {
+            background: white; padding: 30px; border: 3px dashed #d63384;
+            border-radius: 20px; text-align: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        /* BACKGROUND HEARTS */
+        .hearts-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+        .falling-bg { position: absolute; font-size: 1.2rem; animation: fall 8s linear infinite; opacity: 0.4; }
+        @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+
+        /* MODAL CUSTOM */
+        #custom-modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 10001;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-box {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 280px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            border: 4px solid #d63384;
+            animation: popUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        @keyframes popUp {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        .btn-modal {
+            background: #d63384; color: white; border: none;
+            padding: 10px 25px; border-radius: 20px; font-weight: bold;
+            cursor: pointer; margin-top: 15px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="custom-modal">
+        <div class="modal-box">
+            <h2 style="color:#d63384">Hebat!</h2>
+            <p style="font-family:sans-serif; margin-top:10px;">Ini hadiah buat kamu Annisa Sayang... ❤️</p>
+            <button class="btn-modal" onclick="closeModal()">Lihat Hadiah</button>
+        </div>
+    </div>
+
+    <div id="overlay">
+        <h1 class="judul-overlay">Halo Cantiknya Pirdaus...</h1>
+        <p class="sub-judul">Ada kejutan kecil buat Annisa Sayang</p>
+        <button class="btn-buka" onclick="bukaWeb()">Buka Pesan ❤️</button>
+    </div>
+
+    <audio id="mySong" loop>
+        <source src="nadhif.mp3" type="audio/mpeg">
+    </audio>
+
+    <header>
+        <h1>Happy Valentine's Day!</h1>
+    </header>
+
+    <nav class="tab-navigation">
+        <button class="tab-btn active" onclick="switchTab(event, 'tab-pesan')">💌 Pesan</button>
+        <button class="tab-btn" onclick="switchTab(event, 'tab-galeri')">📸 Galeri</button>
+        <button class="tab-btn" id="btn-game" onclick="switchTab(event, 'tab-game')">🎮 Game</button>
+    </nav>
+
+    <main>
+        <div id="tab-pesan" class="tab-content active">
+            <section class="messages">
+                <p>Di hari ini, aku ingin mengatakan bahwa kamu adalah cahaya dalam hidupku. Terima kasih telah menjadi bagian dari setiap momen indah.</p>
+                <p>Aku mencintaimu lebih dari kata-kata bisa ungkapkan. Semoga hari ini bahkan selamanya penuh dengan kebahagiaan dan cinta abadi.</p>
+                <p>Setiap detik bersamamu adalah anugerah. Aku berjanji akan selalu ada untukmu, sekarang dan selamanya.</p>
+                <p>Semoga kita bisa saling sayang seterusnya, kita saling percaya satu sama lain.</p>
+                <p>Semoga kita bisa saling sayang seterusnya, kita saling percaya satu sama lain.</p>
+                <p>Tidak ada kebohongan di antara kita berdua.</p>
+                <p>Semoga kita bisa ketrima di <strong>UM</strong> dan menempuh pendidikan bersama.</p>
+                <p>Dan semoga semua yang kita cita-citakan bisa tercapai.</p>
+                <p>Semoga kita bisa bersama selamanya yaa sayaang.</p>
+                <h2 style="text-align:center; color:#d63384; margin-top:20px;">I LOVE YOU ANNISA SAYANGKUU</h2>
+            </section>
+        </div>
+
+        <div id="tab-galeri" class="tab-content">
+            <div class="photo-gallery">
+                <img src="1.jpeg"> <img src="2.jpeg"> <img src="3.jpeg"> <img src="4.jpeg">
+                <img src="5.jpeg"> <img src="6.jpeg"> <img src="7.jpeg"> <img src="8.jpeg">
+                <img src="9.jpeg"> <img src="10.jpeg"> <img src="11.jpeg"> <img src="12.jpeg">
+            </div>
+        </div>
+
+        <div id="tab-game" class="tab-content">
+            <div style="text-align: center;">
+                <p>Tangkap 10 hati untuk kado! ❤️</p>
+                <p style="font-size: 0.8rem; color: #d63384;">(Hati +1, Bom -3 💣)</p>
+                <div id="game-canvas">
+                    <div id="score" style="position: absolute; top: 10px; left: 10px; font-weight: bold; font-family: sans-serif; z-index:20;">Skor: 0</div>
+                    <div id="basket">🧺</div>
+                </div>
+                <button class="tab-btn" onclick="startGame()">Mulai Game</button>
+            </div>
+        </div>
+
+        <div id="tab-kado" class="tab-content">
+            <div class="gift-card">
+                <h2 style="color: #d63384; margin-bottom: 15px;">🎁 Hadiah Untukmu!</h2>
+                <h3 style="font-family: sans-serif;">🎟️ Voucher Spesial Untuk Pacarnya Pirdaus 🎟️</h3>
+                <p style="font-family: sans-serif; margin: 10px 0;">Mau Dimsum,Nonton,Mie,Matcha?</p>
+                <p style="font-family: sans-serif; margin: 10px 0;">Bilang dan Sampaikan Ke Pacarmu Yaaa...</p>
+                <hr style="border: 1px dashed #d63384; margin: 15px 0;">
+                <p style="font-size: 1.3rem;"><strong>Berlaku Selamanya ❤️</strong></p>
+            </div>
+        </div>
+    </main>
+
+    <div class="hearts-bg" id="hearts-container"></div>
+
+    <script>
+        const lagu = document.getElementById("mySong");
+
+        function bukaWeb() {
+            document.getElementById("overlay").style.opacity = "0";
+            setTimeout(() => { document.getElementById("overlay").style.display = "none"; }, 800);
+            lagu.play().catch(e => console.log("Autoplay dicegah browser"));
+            createFallingHearts();
+        }
+
+        function switchTab(evt, tabId) {
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            if(evt) evt.currentTarget.classList.add('active');
+        }
+
+        let score = 0;
+        let gameActive = false;
+
+        function startGame() {
+            if(gameActive) return;
+            gameActive = true;
+            score = 0;
+            document.getElementById('score').innerText = "Skor: 0";
+            
+            let gameTimer = setInterval(() => {
+                if(score >= 10) { 
+                    clearInterval(gameTimer); 
+                    gameActive = false;
+                    document.getElementById('custom-modal').style.display = 'flex';
+                    return; 
+                }
+                if(!gameActive) { clearInterval(gameTimer); return; }
+                spawnItem();
+            }, 1000);
+        }
+
+        function closeModal() {
+            document.getElementById('custom-modal').style.display = 'none';
+            switchTab(null, 'tab-kado');
+        }
+
+        function spawnItem() {
+            const h = document.createElement('div');
+            h.className = 'falling-item';
+            const isBomb = Math.random() < 0.25;
+            
+            if(isBomb) { h.innerText = '💣'; h.dataset.type = 'bomb'; }
+            else { h.innerText = '❤️'; h.dataset.type = 'heart'; }
+
+            h.style.left = Math.random() * 85 + '%';
+            document.getElementById('game-canvas').appendChild(h);
+            
+            let pos = 0;
+            let fall = setInterval(() => {
+                pos += 4; 
+                h.style.top = pos + 'px';
+                
+                let b = document.getElementById('basket').getBoundingClientRect();
+                let hr = h.getBoundingClientRect();
+                
+                if(hr.bottom >= b.top && hr.left >= b.left && hr.right <= b.right) {
+                    if(h.dataset.type === 'heart') { score++; } 
+                    else { 
+                        score -= 3;
+                        document.getElementById('game-canvas').style.backgroundColor = '#ffcccc';
+                        setTimeout(() => { document.getElementById('game-canvas').style.backgroundColor = 'white'; }, 150);
+                    }
+                    document.getElementById('score').innerText = "Skor: " + score;
+                    clearInterval(fall); h.remove();
+                }
+                if(pos > 400) { clearInterval(fall); h.remove(); }
+            }, 20);
+        }
+
+        const canvas = document.getElementById('game-canvas');
+        const handleMove = (e) => {
+            let rect = canvas.getBoundingClientRect();
+            let clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            let x = clientX - rect.left;
+            if(x > 20 && x < rect.width - 20) {
+                document.getElementById('basket').style.left = x + 'px';
+            }
+        };
+        canvas.addEventListener('mousemove', handleMove);
+        canvas.addEventListener('touchmove', (e) => { e.preventDefault(); handleMove(e); }, {passive: false});
+
+        function createFallingHearts() {
+            const container = document.getElementById('hearts-container');
+            for(let i=0; i<15; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'falling-bg';
+                heart.innerText = '❤️';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                container.appendChild(heart);
+            }
+        }
+    </script>
+</body>
+</html>
